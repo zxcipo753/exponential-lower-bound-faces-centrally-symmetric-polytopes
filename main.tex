@@ -1,0 +1,862 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,left=27mm,right=27mm,top=24mm,bottom=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks,unicode]{hyperref}
+\hypersetup{pdftitle={An exponential lower bound for the number of faces of centrally symmetric polytopes},
+pdfauthor={Peiwei Wu and Qian Peng}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ri}{\operatorname{relint}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\sym}{\operatorname{sym}}
+\newcommand{\Div}{\operatorname{div}}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\Ent}{\mathsf H}
+\newcommand{\ip}[2]{\langle #1,#2\rangle_{\mathrm F}}
+\newcommand{\tp}{^{\mathsf T}}
+\newcommand{\Iota}{\iota}
+\raggedbottom
+\setlength{\emergencystretch}{1.5em}
+\widowpenalty=10000
+\clubpenalty=10000
+\title{An exponential lower bound for the number of faces\\ of centrally symmetric polytopes}
+\author{Peiwei Wu \and Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.}}
+\date{December 15, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Every centrally symmetric convex polytope of dimension $d\ge1$ has more
+than $(107/50)^d$ nonempty faces, counting the polytope itself.
+This answers Linial's question about a fixed exponential base greater than
+two in Kalai's $3^d$ conjecture. We choose a linear position in which
+the derivative of reflection in the nearest point has mean zero under
+standard Gaussian measure. The face containing the nearest point in its
+relative interior then has entropy greater than $0.7614d$ in natural units.
+We prove the entropy bound by transporting a Gaussian into each projection
+cell and comparing conditional Gaussian divergences with Hermite energies
+at four smoothing scales. A rational certificate completes the comparison.
+\end{abstract}
+
+\section{Introduction}
+Write $F(P)$ for the number of nonempty faces of a polytope $P$, including
+$P$. A face of a cube is specified by fixing each coordinate at either
+endpoint or leaving it free. Thus the cube has $3^d$ faces. Kalai
+\cite{Kalai} conjectured in 1989 that every centrally symmetric
+$d$-polytope has at least this many. Even without symmetry the simplex
+bound gives $2^{d+1}-1$ faces. Linial asked whether central symmetry
+forces a bound of the form $(2+\varepsilon)^d$ with a single
+$\varepsilon>0$ in all dimensions \cite[item 2]{Linial}.
+
+We give an affirmative answer by assigning probabilities to faces.
+Work in the affine span, identified with $\R^d$, and translate the
+centre to the origin. For a convex polytope $Q$ write $\pi_Q$ for
+Euclidean nearest-point projection. Let $X$ have standard Gaussian law
+$\gamma$ on $\R^d$, and let $C_Q$ be the unique face whose relative
+interior contains $\pi_Q(X)$. Put
+\[
+ p_E=\Prob(C_Q=E),\qquad \Ent(C_Q)=-\sum_E p_E\log p_E .
+\]
+All logarithms are natural. We call $Q$ \emph{balanced} if
+$\E D\pi_Q(X)=I/2$.
+
+\begin{theorem}\label{main}
+Every centrally symmetric convex $d$-polytope $P$, $d\ge1$, has a
+balanced image $Q=LP$ with $L$ symmetric positive definite. For every
+such balanced image,
+\[
+ \log F(P)\ \ge\ \Ent(C_Q)\ >\ \frac{3807}{5000}\,d .
+\]
+In particular $F(P)>(107/50)^d=2.14^d$.
+\end{theorem}
+
+\paragraph{Relation to previous bounds.}
+For simplicial centrally symmetric polytopes Stanley's inequality
+$h_i\ge\binom di$ \cite{Stanley} gives
+$F(P)=\sum_{i=0}^d 2^{d-i}h_i\ge3^d$. Indeed, set $x=2$ in
+$\sum_{i=0}^d h_i x^{d-i}=\sum_{i=0}^d f_{i-1}(x-1)^{d-i}$,
+where $f_j$ counts $j$-faces and $f_{-1}=1$.
+Here the empty face in the boundary count replaces $P$.
+Polarity gives the simple case. Sanyal, Werner and Ziegler
+\cite[Theorem~1.1]{SWZ} proved the conjecture through dimension four.
+Kitamura \cite{Kit} has given a computer-assisted proof in dimension five.
+Chambers and Portnoy \cite{CP} proved the bound for unconditional
+polytopes. Sanyal and Winter \cite{SW} treated the more general locally
+anti-blocking case and characterized equality.
+
+A different approach counts full flags and bounds how many can pass
+through the same faces. Rank splitting \cite{WP} gives
+$F(P)\ge 2^d\exp(c d/\log d)$ for some $c>0$ and all sufficiently
+large $d$. The $d$th root of this lower bound still tends to two.
+Our argument counts faces directly and uses neither a flag estimate
+nor a volume-product inequality. The sharp bound $3^d$ remains open.
+
+\paragraph{Why condition on a face?}
+In balanced position the map $R=2\pi_Q-I$ is an affine isometry on
+each projection cell. Its derivative $W$ is even and has mean zero.
+Consequently $R$ has no Hermite component below degree three and
+$\E|R(X)|^2\le d/3$. By itself this second-moment estimate gives only
+$\Ent(C_Q)\ge(d/2)\log 3$. Indeed, writing $h$ for differential entropy,
+the cellwise isometries give
+\[
+ h(X)-\Ent(C_Q)=h(X\mid C_Q)=h(R(X)\mid C_Q)
+ \le h(R(X))\le \tfrac d2\log(2\pi e/3).
+\]
+The first identity follows by integrating the conditional densities.
+The last inequality is Gaussian maximal entropy at fixed second moment.
+All these entropies are finite since $R(X)$ is a finite mixture of
+isometric images of restricted Gaussian laws with bounded densities
+and finite second moments.
+
+The cell label also determines the entire matrix $W(X)$. We retain
+this information by drawing the label first and mapping a fresh Gaussian
+$Z$ into the chosen cell. Differentiation in $Z$ now sees a constant
+matrix, whereas smoothing in the original variable sees the nonzero
+Hermite degrees of $W$. Two integrations by parts relate these
+descriptions. Keeping the correlations between smoothing scales gives
+enough information to raise the entropy bound above $d\log 2$.
+
+\paragraph{A limitation illustrated by the cube.}
+For $Q=[-t,t]^d$ choose $t$ so that $\Prob(|X_1|<t)=1/2$.
+Projection clips coordinates, so $Q$ is balanced. Its face coordinates
+are independent, with probabilities $1/2,1/4,1/4$ for the free and the
+two fixed states. Hence $\Ent(C_Q)=d\log(2\sqrt2)$. In fact no balanced
+linear image of the cube has larger face entropy. As shown below,
+$\tr D\pi_Q(X)=\dim C_Q$ almost surely. Thus the expected number of
+free coordinates of the face in the original cube is $d/2$.
+If their individual probabilities are $q_i$, entropy subadditivity and
+the binary entropy bound give
+\[
+ \Ent(C_Q)\le\sum_{i=1}^d\bigl(\log 2+(1-q_i)\log 2\bigr)
+             =d\log(2\sqrt2).
+\]
+This limits what a universal lower bound on this entropy alone can prove.
+
+\section{Balanced projection cells}
+For a face $E$ of a full-dimensional polytope $Q$ let
+$T_E=\operatorname{span}(E-E)$, and write $\Pi_E$ for orthogonal
+projection onto $T_E$. Define the normal cone by
+\[
+ N_E=\{z:z\cdot y=h_Q(z)\text{ for all }y\in E\},
+ \qquad h_Q(z)=\max_{x\in Q}z\cdot x .
+\]
+The variational inequality for projection says that $y=\pi_Q(x)$
+exactly when $y\in Q$ and $(x-y)\cdot(v-y)\le0$ for every $v\in Q$.
+A supporting face containing a point of $\ri E$ contains $E$.
+Thus $\pi_Q^{-1}(\ri E)=\ri E+N_E$. The active facet normals at a
+relative interior point generate $N_E$, and their common kernel is
+$T_E$, so $\operatorname{span} N_E=T_E^\perp$.
+
+Let $b_E$ be the common $T_E^\perp$ component of the points of $E$.
+The open cell
+\[
+ I_E=\ri E+\ri N_E
+     =(\ri E-b_E)\times (b_E+\ri N_E)
+        \quad\text{in }T_E\oplus T_E^\perp
+\]
+is a product of open convex sets in these subspaces. Each cell has
+positive Gaussian measure. They are disjoint and the omitted boundaries
+lie in finitely many lower-dimensional polyhedra. On $I_E$,
+$\pi_Q(x)=\Pi_E x+b_E$ and $D\pi_Q=\Pi_E$. For $E=Q$ the normal
+factor is $\{0\}$ and $I_Q=\operatorname{int}Q$.
+
+\begin{lemma}\label{balance}
+There exists a symmetric positive definite $L$ with
+$S(L):=\E D\pi_{LP}(X)=I/2$.
+\end{lemma}
+\begin{proof}
+Projection is $1$-Lipschitz by the variational inequality. Since
+$0\in LP$, it satisfies $|\pi_{LP}(x)|\le |x|$.
+Gaussian integration by parts entrywise gives
+$S(L)=\E[\pi_{LP}(X)X\tp]$. The matrix is symmetric by the cell
+description. If $L_j\to L$, then $L_jP\to LP$ in Hausdorff distance.
+Every limit point of $\pi_{L_jP}(x)$ minimizes distance to $x$ in $LP$,
+so uniqueness and dominated convergence give continuity of $S$.
+
+Take $rB_2^d\subset P\subset bB_2^d$ with $0<r\le b$.
+On the compact convex set $\mathcal K=\{L=L\tp:mI\preceq L\preceq MI\}$
+consider a unit eigenvector $u$ of $L$ at an endpoint. Write
+$y=\pi_{LP}(X)$ and $z=X-y$. If $Lu=mu$, then
+$|u\cdot y|\le mb$ and $u\tp S(L)u\le mb\,\E|X_1|$.
+If $Lu=Mu$, both $\pm Mru$ belong to $LP$, whence
+\[
+ Mr|u\cdot z|\le h_{LP}(z)=z\cdot y
+  =|X|^2/4-|y-X/2|^2\le |X|^2/4 .
+\]
+It follows by rotation invariance that
+$1-u\tp S(L)u\le \E[|X_1||X|^2]/(4Mr)$.
+Choose $0<m<M$ so that both upper bounds are strictly less than $1/2$.
+
+Let $\operatorname{proj}_{\mathcal K}$ denote Frobenius metric
+projection in the space of symmetric matrices. Brouwer's theorem gives
+a fixed point of the continuous self-map
+$L\mapsto\operatorname{proj}_{\mathcal K}(L+I/2-S(L))$.
+At that point
+$\ip{I/2-S(L)}{K-L}\le0$ for all $K\in\mathcal K$.
+For an eigenvalue $m$ take $K=L+\epsilon uu\tp$, and for $M$ take
+$K=L-\epsilon uu\tp$. Both choices are feasible for small
+$\epsilon>0$ and give a strictly positive inner product. Thus $L$
+is interior, so variations in both directions give $S(L)=I/2$.
+\end{proof}
+
+Fix a balanced $Q$ and abbreviate $C=C_Q$, $\pi=\pi_Q$. Set
+\[
+ R(x)=2\pi(x)-x,\qquad W=DR,\qquad W_E=2\Pi_E-I .
+\]
+Applying the projection inequality twice yields
+$|\pi(x)-\pi(y)|^2\le(\pi(x)-\pi(y))\cdot(x-y)$.
+Expanding $|R(x)-R(y)|^2$ proves that $R$ is $1$-Lipschitz.
+Symmetry of $Q$ makes $R$ odd. Its weak derivative $W$ is even,
+has mean zero and equals the symmetric orthogonal matrix $W_E$ on $I_E$.
+Moreover,
+\[
+ R=\nabla\bigl(|x|^2/2-\dist(x,Q)^2\bigr).
+\]
+Indeed, comparison with the nearest points at $x$ and $x+h$ bounds
+the increment of squared distance by $2(x-\pi(x))\cdot h+O(|h|^2)$
+from both sides. Thus $W$ is a weak Hessian on all of $\R^d$.
+Its distributional derivatives of every order are symmetric in
+\emph{all} indices, by commutation of distributional partial derivatives.
+
+\section{Entropy of the conditional transports}
+Choose $C$ with probabilities $p_E=\gamma(I_E)$, independently of
+a fresh standard Gaussian $Z$. We will realize $X$ as a function of
+$(C,Z)$ with the same joint law of $(C,X)$ as before.
+
+\begin{lemma}\label{transport}
+There are $1$-Lipschitz gradients of convex functions $\tau_E$ carrying
+$\gamma$ to $\gamma(\,\cdot\mid I_E)$ such that, for $X=\tau_C(Z)$ and
+$A=D\tau_C(Z)$, almost surely
+\[
+ 0\prec A\preceq I,\qquad AW_C=W_CA,\qquad
+ \log\det A=\log p_C+\tfrac12(|X|^2-|Z|^2).
+\]
+\end{lemma}
+\begin{proof}
+The conditional measure is the product of the Gaussian restrictions
+to the two factors of $I_E$. On each factor use Caffarelli's contraction
+theorem \cite{Caff,FGP}. The normalized indicator of a convex set is
+log-concave as a density relative to the standard Gaussian, allowing
+the potential to take the value $+\infty$ outside the set.
+
+For clarity, the compactly supported form of the theorem suffices.
+Intersect a factor with increasing balls, ignoring initial intersections
+of measure zero, and use closures, which change no mass. The normalized
+restrictions converge in total variation and have uniformly bounded
+first moments. For the contractions $\tau_j$ and a standard Gaussian
+$Z'$ in the factor,
+$|\tau_j(0)|\le\E|\tau_j(Z')|+\E|Z'|$. Local uniform compactness
+therefore gives a subsequential limit with the desired law, by testing
+against bounded continuous functions. It is still a convex gradient.
+Indeed the potentials normalized to vanish at zero converge by integration
+along line segments, and the locally uniform gradient limit is the
+gradient of their convex limit. Use the identity in dimension zero.
+
+Taking the product yields $\tau_E$, the gradient of the sum of the two
+potentials. Its almost everywhere derivative is symmetric by equality of
+weak mixed derivatives, positive semidefinite by monotonicity and bounded
+above by $I$ by contraction. It preserves the two subspaces on which
+$W_E$ acts by opposite signs. The mixture of the target laws is $\gamma$.
+
+Fix $E$ and write $\tau_E=\nabla\phi$. Convex conjugacy gives
+$z\in\partial\phi^*(\tau_E(z))$. The conjugate is differentiable
+almost everywhere for the target law since this law is absolutely
+continuous, is concentrated on the domain of $\phi^*$, and the boundary
+of this full-dimensional convex domain is null. Hence
+$\nabla\phi^*(\tau_E(z))=z$ almost surely, giving an injective
+full-measure set as in Brenier's theorem \cite{Brenier}. The area
+formula for Lipschitz maps \cite[\S3.2.3]{Fed} sends the subset where
+the Jacobian vanishes to a Lebesgue null set. Its preimage must have
+Gaussian measure zero. Applying the same formula on measurable subsets
+of the injective set, with Gaussian density $\varphi$, gives
+\[
+ \varphi(z)=p_E^{-1}\varphi(\tau_E(z))\det D\tau_E(z)
+ \quad\text{almost everywhere}.
+\]
+Taking logarithms proves the identity. Its right side is integrable
+because the label set is finite and both Gaussian marginals have finite
+second moments.
+\end{proof}
+
+Choose a joint orthonormal eigenbasis $(e_k)_{k=1}^d$ of $A,W_C$.
+One can do this measurably by ordering the eigenvalues in each of the
+two fixed subspaces for $C$ and orthonormalizing projections of the
+standard basis onto each eigenspace, omitting zero residuals.
+Choose $e$ uniformly among the $e_k$ conditionally on $(C,Z)$,
+write $Ae=ae$, and let $\av{\cdot}$ average over all these choices.
+In particular $0<a\le1$. The determinant identity and equality of
+the marginal second moments give
+\begin{equation}\label{entropy}
+ \frac{\log F(P)}{d}\ \ge\ \frac{\Ent(C)}d
+ =-\frac1d\E\log\det A=\av{-\log a}.
+\end{equation}
+The inequality uses the entropy maximum of the uniform distribution
+and invariance of the face count under invertible linear maps.
+
+\section{Hermite energies at several scales}
+All tensor norms are Euclidean, with every ordered index counted.
+Write $R^{[k]}$ and $W_p$ for the projections onto total Hermite
+degrees $k$ and $p$ in $L^2(\gamma)$, entry by entry. For the normalized
+product Hermite polynomials $h_\nu$ and the $j$th coordinate multi-index
+$\epsilon_j$,
+\[
+ \partial_j h_\nu=\sqrt{\nu_j}\,h_{\nu-\epsilon_j},\qquad
+ (x_j-\partial_j)h_\nu=\sqrt{\nu_j+1}\,h_{\nu+\epsilon_j},
+\]
+where the first expression is zero if $\nu_j=0$. These follow from
+the generating function
+$\exp(t\cdot x-|t|^2/2)=\sum_\nu h_\nu(x)t^\nu/\sqrt{\nu!}$.
+Gaussian integration by parts against $h_\nu$ therefore gives
+$W_p=DR^{[p+1]}$ even for the weak derivative. The Lipschitz bound
+justifies the integration by cutoff. For a degree-$p$ component $f$,
+orthogonality gives
+\[
+ \E\|Df\|^2=p\,\E\|f\|^2,\qquad
+ \E\|D^2 f\|^2=p(p-1)\E\|f\|^2 ,
+\]
+by summing the factors $\nu_j$ and $\nu_j(\nu_k-\delta_{jk})$,
+respectively. Throughout, norms of random fields inside $\E$ are
+evaluated at a standard Gaussian unless specified otherwise.
+
+Oddness of $R$ excludes even degrees, and $\E W=0$ eliminates $R^{[1]}$.
+Hereafter $\sum_p$ runs over even $p\ge2$. Put
+$w_p=d^{-1}\E\|W_p(X)\|^2$. Then
+\[
+ \sum_p w_p=1,\qquad d^{-1}\E|R(X)|^2=\sum_p\frac{w_p}{p+1}\le\frac13 ,
+\]
+since $\|W\|^2=d$ almost everywhere.
+
+For $0<s<1$, with $Y$ an independent standard Gaussian, put
+\[
+ P_s f(x)=\E_Y f(sx+\sqrt{1-s^2}Y),\qquad
+ G_s=P_s W,\qquad R_s=s^{-1}P_s R .
+\]
+Averaging the generating function gives $P_s h_\nu=s^{|\nu|}h_\nu$.
+Consequently
+\[
+ G_s=\sum_p s^p W_p=DR_s,\qquad R_s=\sum_p s^p R^{[p+1]} .
+\]
+The series may be differentiated in Gaussian $L^2$ at any fixed
+$s<1$ since exponential decay absorbs every polynomial in $p$.
+Convolution with the Gaussian kernel gives bounded derivatives of
+$G_s$ of every order, as $W$ is bounded. If $\psi$ is the potential
+of $R$ above, $G_s=D^2(s^{-2}P_s\psi)$. In particular $DG_s$ and
+$D^2G_s$ are fully symmetric. Set $G_1=W$ and $R_1=R$.
+
+Take $s_0=1$ and $0<s_i<1$ for $1\le i\le n$.
+Set $r_i=s_i^2/(1-s_i^2)$ for $i>0$. Evaluate the fields at $X$
+before expressing them in the joint basis of Section~3. The basis
+is never differentiated. Define the random Gram matrices
+\[
+\begin{aligned}
+ M_{ij}&=(G_{s_i}e)\cdot(G_{s_j}e) &&(0\le i,j\le n),\\
+ J_{ij}&=\ip{DG_{s_i}[e]}{DG_{s_j}[e]} &&(1\le i,j\le n),\\
+ H_{ij}&=\sum_{k=1}^d\ip{D^2G_{s_i}[e,e_k]}{D^2G_{s_j}[e,e_k]}
+       &&(1\le i,j\le n).
+\end{aligned}
+\]
+\begin{lemma}\label{energy}
+Almost surely,
+\begin{equation}\label{local}
+ M,J,H\succeq0,\qquad M_{00}=1,\qquad
+ M_{ii}+\frac{J_{ii}}{r_i}+\frac{H_{ii}}{2r_i^2}\le1
+ \quad(1\le i\le n).
+\end{equation}
+For $y_p=(s_1^p,\ldots,s_n^p)\tp$, $z_p=(1,y_p\tp)\tp$ and
+$K_{ij}=d^{-1}\E[R_{s_i}(X)\cdot R_{s_j}(X)]$ one has
+\begin{equation}\label{spectral}
+\begin{aligned}
+ \av{M}&=\sum_p w_p z_pz_p\tp,&
+ K&=\sum_p\frac{w_p}{p+1}z_pz_p\tp,\\
+ \av{J}&=\sum_p p w_p y_py_p\tp,&
+ \av{H}&=\sum_p p(p-1)w_p y_py_p\tp .
+\end{aligned}
+\end{equation}
+\end{lemma}
+\begin{proof}
+Positivity is immediate and $M_{00}=|W_Ce|^2=1$. Fix $X,e$ and
+write $s=s_i<1$, $r=r_i$. The vector
+$u(Y)=W(sX+\sqrt{1-s^2}Y)e$ has squared norm one almost surely.
+Its mean is $G_s(X)e$. Differentiation of the Gaussian density with
+respect to its centre, in any fixed orthonormal basis, gives
+\[
+ \E_Y[Y_k u]=r^{-1/2}(\partial_kG_s)e,\qquad
+ \E_Y[(Y_kY_l-\delta_{kl})u]=r^{-1}(\partial_{kl}G_s)e .
+\]
+For the degree-two projection the squared norms of the latter moments
+are summed over ordered pairs and divided by two. This counts each
+off-diagonal pair once and normalizes $Y_k^2-1$, whose squared norm is
+two. Full symmetry interchanges the matrix input $e$ and a derivative
+index, giving
+\[
+ \sum_k|(\partial_kG_s)e|^2=\|DG_s[e]\|^2,\quad
+ \sum_{k,l}|(\partial_{kl}G_s)e|^2
+ =\sum_l\|D^2G_s[e,e_l]\|^2.
+\]
+Parseval's identity restricted to the first three degrees proves
+\eqref{local}.
+
+For \eqref{spectral}, averaging over $e$ first contracts the chosen
+index in the two tensors and divides by $d$. The resulting Frobenius
+products do not depend on the random basis. For example,
+$\av{J_{ij}}=d^{-1}\E\ip{DG_{s_i}(X)}{DG_{s_j}(X)}$.
+Since $X$ has law $\gamma$, different degrees remain orthogonal after
+the same number of differentiations. Applying the derivative identities
+above to $W_p$ gives the three Gram averages. Applying the first
+identity to $R^{[p+1]}$ gives $K$. The sums converge absolutely since
+the differentiated fields only use scales below one.
+\end{proof}
+
+\section{Conditional Gaussian divergences}
+The averages in \eqref{spectral} contain no transport eigenvalues.
+To couple them to $a$ in \eqref{entropy}, we use positivity of two
+larger Gram matrices. Let $\Iota:\R^n\to\R^{n+1}$ insert a leading zero.
+
+\begin{proposition}\label{blocks}
+The following matrices are positive semidefinite.
+\begin{equation}\label{psd}
+\begin{aligned}
+ \cU&=\begin{pmatrix}
+ K&\av{aM}\\
+ \av{aM}&\av{M}+\Iota\av{a^2J}\Iota\tp
+ \end{pmatrix}\succeq0,\\[3pt]
+ \cV&=\begin{pmatrix}
+ \av{M}&\Iota\av{aJ}\\
+ \av{aJ}\Iota\tp&\av{J}+\av{a^2H}
+ \end{pmatrix}\succeq0 .
+\end{aligned}
+\end{equation}
+\end{proposition}
+\begin{proof}
+Condition on $C$ and write $\E_Z$ for integration in $Z$.
+For a vector field $u$ of $Z$ put $\delta u=Z\cdot u-\Div_Z u$.
+The identities we need are
+\[
+ \E_Z[g\,\delta u]=\E_Z[\nabla_Z g\cdot u],\qquad
+ \E_Z[(\delta u)^2]=\E_Z[|u|^2+\tr((D_Zu)^2)] .
+\]
+The first is Gaussian integration by parts. For smooth compactly
+supported fields, $\partial_i\delta u=u_i+\delta(\partial_i u)$.
+Use the first identity with $g=\delta u$ and again with $g=u_i$ to
+obtain the second, since the extra sum is
+$\sum_{i,j}\partial_j u_i\,\partial_i u_j$.
+For bounded Lipschitz $u$, smooth mollifications converge locally
+with their weak derivatives almost everywhere, with uniform bounds
+on the functions and first derivatives. Cutoffs on expanding balls
+and Gaussian integrability give the identities by passage to the limit,
+also allowing Lipschitz tests $g$ of at most linear growth.
+
+For a scalar spatial field $f$ let
+$\mathcal D f=\delta((\nabla f)(X))$, where $X=\tau_C(Z)$.
+Apply this definition entrywise to vector and matrix fields.
+For smooth $f$ with bounded first and second derivatives the argument
+of $\delta$ is bounded Lipschitz, with derivative $TA$ in $Z$, where
+$T=D^2 f(X)$. For $R$ and $W$ use their affine and constant extensions
+from $I_C$ to all space. These give the correct compositions almost
+surely, with $\mathcal D R=W_C Z$ and $\mathcal D W=0$. There is no
+differentiation through a cell boundary.
+
+In the joint basis write $Ae_i=a_i e_i$. Symmetry of $T$ gives
+\begin{equation}\label{trace}
+ \tr(TATA)=\sum_{i,k}a_i a_k T_{ik}^2
+ \le \tfrac12\sum_{i,k}(a_i^2+a_k^2)T_{ik}^2
+ =\sum_{i,k}a_i^2 T_{ik}^2 .
+\end{equation}
+This bound applies to each component of every linear combination of
+fields. Summing over the components and dividing by $d$ therefore
+bounds their entire divergence Gram matrix in semidefinite order.
+
+First take the Gram matrix of $R_{s_i}(X)$ and $\mathcal D R_{s_j}$
+for $0\le i,j\le n$ with inner product $d^{-1}\E[f\cdot g]$.
+The first block is $K$. The chain rule and the first divergence identity
+give the cross entry
+\[
+ d^{-1}\E\tr(G_{s_i} A G_{s_j}\tp)
+ =d^{-1}\E\sum_k a_k(G_{s_i}e_k)\cdot(G_{s_j}e_k)
+ =\av{aM_{ij}} .
+\]
+For $f=\sum_{j=0}^n t_j R_{s_j}$ the first term of the second
+divergence identity gives $d^{-1}\E\|Df\|^2=t\tp\av{M} t$.
+By \eqref{trace} the remaining term is at most
+\[
+ d^{-1}\E\sum_k a_k^2
+ \left\|\sum_{j=1}^n t_j DG_{s_j}[e_k]\right\|^2
+ =t\tp\Iota\av{a^2J}\Iota\tp t .
+\]
+The missing term $j=0$ has zero cellwise Hessian. Increasing the
+lower diagonal block by a positive semidefinite matrix preserves
+positivity, proving the assertion about $\cU$.
+
+Next use $G_{s_i}(X)$ for $0\le i\le n$ and $\mathcal D G_{s_j}$
+for $1\le j\le n$ with the normalized expected Frobenius product.
+The first block is $\av{M}$. The leading cross row vanishes as
+$W_C$ is conditionally constant. The other cross entries are
+\[
+ d^{-1}\E\sum_k a_k\ip{DG_{s_i}[e_k]}{DG_{s_j}[e_k]}
+ =\av{aJ_{ij}} .
+\]
+For $f=\sum_{j=1}^n t_jG_{s_j}$ the gradient term is $t\tp\av{J} t$,
+and \eqref{trace} bounds the second term by
+\[
+ d^{-1}\E\sum_{k,l}a_k^2
+ \left\|\sum_{j=1}^n t_jD^2G_{s_j}[e_k,e_l]\right\|^2
+ =t\tp\av{a^2H}t .
+\]
+The same enlargement proves the assertion about $\cV$.
+\end{proof}
+
+\section{A four-scale certificate}
+We now use \eqref{local}--\eqref{psd} to eliminate the unknown
+distribution of the transport eigenvalues and the unknown Hermite
+weights. The idea is to subtract nonnegative pairings with \eqref{psd}
+and add a linear combination of the identities \eqref{spectral}.
+It then suffices to prove one inequality at each eigenvalue and one
+at each degree. We use the rational parameters
+\[
+ n=4,\qquad (s_1,s_2,s_3,s_4)=\frac1{1000}(730,938,990,998),
+ \qquad \alpha=\frac{7615}{10000},\quad \beta=\frac1{10000}.
+\]
+
+Write $A:B=\tr(A\tp B)$ and $\sym(T)=T+T\tp$.
+Let $U,V,B,C_1,D$ be the symmetric matrices in Appendix~\ref{data},
+of orders $10,9,5,4,4$, respectively. Use block sizes $(5,5)$ for
+$U$ and $(5,4)$ for $V$, numbering blocks from one. Define
+\[
+\begin{aligned}
+ L_M(a)&=B-U_{22}-V_{11}-a\sym(U_{12}),\\
+ L_J(a)&=C_1-a^2\Iota\tp U_{22}\Iota-V_{22}
+                  -a\sym(\Iota\tp V_{12}),\\
+ L_H(a)&=D-a^2V_{22}.
+\end{aligned}
+\]
+
+\begin{lemma}[Rational certificate]\label{cert}
+Both $U$ and $V$ are positive definite. For every $0<a\le1$ and
+every triple satisfying \eqref{local},
+\begin{equation}\label{dual1}
+ -\log a+L_M(a):M+L_J(a):J+L_H(a):H>\alpha .
+\end{equation}
+For each even integer $p\ge2$,
+\begin{equation}\label{dual2}
+ z_p\tp\left(B+\frac{U_{11}}{p+1}\right)z_p+
+ y_p\tp\bigl(pC_1+p(p-1)D\bigr)y_p<\beta .
+\end{equation}
+\end{lemma}
+
+\begin{proof}[Proof of Theorem~\ref{main} given Lemma~\ref{cert}]
+Existence follows from Lemma~\ref{balance}. For a balanced image,
+expand the block pairings in \eqref{psd}. The expectation of the
+left side of \eqref{dual1} is exactly
+\[
+ \av{-\log a}+B:\av{M}+C_1:\av{J}+D:\av{H}
+       +U_{11}:K-U:\cU-V:\cV .
+\]
+Indeed, the two off-diagonal blocks in each pairing account for the
+two summands in $\sym$, and $U_{11}:K$ cancels the first block of
+$U:\cU$. All terms are integrable by \eqref{entropy} and \eqref{local}.
+The last two terms are nonpositive since the trace product of positive
+semidefinite matrices is nonnegative. By \eqref{spectral} the four
+preceding pairings sum to the $w_p$-weighted average of the left side
+of \eqref{dual2}, strictly below $\beta$ since $\sum_p w_p=1$.
+Consequently \eqref{entropy} gives
+\[
+ \frac{\log F(P)}d\ge\frac{\Ent(C)}d=\av{-\log a}>
+ \alpha-\beta=\frac{3807}{5000}.
+\]
+For $x=3807/5000$, positivity of the remaining Taylor terms gives
+\[
+ e^x>\sum_{j=0}^8\frac{x^j}{j!}
+ =\frac{3747225382798488589968579954096889}
+        {1750000000000000000000000000000000}>\frac{107}{50}.
+\]
+This proves the claimed strict face bound.
+\end{proof}
+
+\subsection{Exact verification of the certificate}
+\begin{proof}[Proof of Lemma~\ref{cert}]
+We describe the finite arithmetic and the arguments extending it to
+both infinite ranges. The accompanying
+\href{https://github.com/zxcipo753/exponential-lower-bound-faces-centrally-symmetric-polytopes/blob/main/verify/verify.py}{standalone verifier}
+implements these arithmetic checks with integers and rational numbers.
+For each positive definiteness test, check symmetry and recursively
+replace $\left(\begin{smallmatrix}t&v\tp\\v&A\end{smallmatrix}\right)$
+by $A-vv\tp/t$ after checking $t>0$. Completing the square shows
+that positive pivots throughout are equivalent to positive definiteness.
+This gives ten positive pivots for $U$ and nine for $V$.
+
+\paragraph{The eigenvalue interval.}
+The table in Appendix~\ref{data} gives $0=a_0<a_1<\cdots<a_{54}=1$.
+On an interval with right endpoint $b$ use the affine function
+\[
+ q_b(a)=\ell(b)+1-a/b,\qquad
+ \ell(b)=2\sum_{j=0}^{49}\frac1{2j+1}
+              \left(\frac{1-b}{1+b}\right)^{2j+1}.
+\]
+The positive series for $2\operatorname{arctanh}((1-b)/(1+b))=-\log b$
+gives $\ell(b)\le-\log b$, and the tangent inequality for $-\log a$
+gives $q_b(a)\le-\log a$. The affine function extends to $a=0$ on
+the first interval. With $M,J,H$ fixed, replacing $-\log a$ in
+\eqref{dual1} by $q_b(a)$ gives a concave quadratic in $a$. Its
+quadratic coefficient is
+$-(\Iota\tp U_{22}\Iota):J-V_{22}:H\le0$.
+Thus a strict lower bound at both ends suffices throughout the interval.
+
+At each knot $a$ use the smaller of the adjacent affine values $q$,
+or the unique value at an outer endpoint. With the four nonnegative
+multipliers $\lambda_i$ on that row, check positive definiteness of
+\[
+\begin{aligned}
+ &L_M(a)+\diag\bigl(q-\alpha-\textstyle\sum_i\lambda_i,
+                  \lambda_1,\ldots,\lambda_4\bigr),\\
+ &L_J(a)+\diag\bigl(\lambda_i/r_i\bigr)_{i=1}^4,\\
+ &L_H(a)+\diag\bigl(\lambda_i/(2r_i^2)\bigr)_{i=1}^4 .
+\end{aligned}
+\]
+All $55\cdot3=165$ tests give positive pivots. Pair these matrices
+with $M,J,H$ respectively and add. The result is strictly positive
+because $M\succeq0$ and $M_{00}=1$. It equals
+\[
+ q-\alpha+L_M(a):M+L_J(a):J+L_H(a):H
+ +\sum_i\lambda_i\left(M_{ii}+\frac{J_{ii}}{r_i}
+                     +\frac{H_{ii}}{2r_i^2}-1\right).
+\]
+The sum is nonpositive by \eqref{local}. Removing it and increasing
+$q$ to either pertinent affine value proves the required endpoint
+bounds, and hence \eqref{dual1}.
+
+\paragraph{The finite degree range.}
+Put $N=18000$, $T=10^{26}$, and $m_i=1000s_i$. Index the rows and
+columns of $B,U_{11}$ from zero. Start with $l_i=h_i=T$ at degree
+zero and keep $l_0=h_0=T$. For each step from $p-2$ to $p$ update
+\[
+ l_i\gets\left\lfloor l_i m_i^2/10^6\right\rfloor,\qquad
+ h_i\gets\left\lceil h_i m_i^2/10^6\right\rceil\quad(1\le i\le4).
+\]
+Induction gives $0\le l_i/T\le s_i^p\le h_i/T$. Embed $C_1,D$ by
+$\widehat C=\Iota C_1\Iota\tp$ and $\widehat D=\Iota D\Iota\tp$.
+The coefficient matrix of the quadratic form in $z_p$ is
+\[
+ Q_p=B+U_{11}/(p+1)+p\widehat C+p(p-1)\widehat D .
+\]
+For every even $p$ from $2$ to $N$ the integer comparison after
+clearing denominators gives
+\[
+ \sum_{(Q_p)_{ij}\ge0}(Q_p)_{ij}h_i h_j+
+ \sum_{(Q_p)_{ij}<0}(Q_p)_{ij}l_i l_j < T^2\beta .
+\]
+All pairs are ordered. Nonnegativity of the coordinates makes this
+an upper bound on $T^2 z_p\tp Q_p z_p$. This proves \eqref{dual2}
+for the first $9000$ even degrees.
+
+\paragraph{All higher degrees.}
+Keep $h_i$ at degree $N$. Write $B'_{00}=B_{00}$ and
+$B'_{ij}=|B_{ij}|$ otherwise. The final rational comparison is
+\[
+ \frac1{T^2}\sum_{i,j=0}^4 h_i h_j
+ \left(B'_{ij}+\frac{|(U_{11})_{ij}|}{N+1}
+       +N|\widehat C_{ij}|+N(N-1)|\widehat D_{ij}|\right)<\beta .
+\]
+Here the signed constant is exact because $h_0=T$. Terms from $B$
+and $U_{11}$ other than this constant are bounded in absolute value
+by their majorants at $N$. For the other terms $i,j>0$, put
+$\rho=s_i s_j\le(998/1000)^2$. For every $p\ge N$,
+\[
+ \frac{(p+1)p\rho^{p+1}}{p(p-1)\rho^p}
+   =\frac{p+1}{p-1}\rho
+   \le\frac{N+1}{N-1}(998/1000)^2<1 .
+\]
+The corresponding ratio for $p\rho^p$ is smaller. The same comparison
+therefore covers every remaining degree. This proves \eqref{dual2}.
+\end{proof}
+
+The computation checks the rational data, the finite comparisons
+just described and the Taylor inequality. The reductions to these
+comparisons, including concavity and monotonicity on the two infinite
+ranges, are analytic arguments.
+
+\section*{Author contributions and use of AI}
+Peiwei Wu and Qian Peng conceived the research program, shaped the mathematical framework and proof strategy, and take responsibility for the content of the paper. An AI assistant (Antigravity) contributed to proof exploration, verification scripting, and manuscript drafting.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{Brenier} Y.~Brenier,
+\href{https://doi.org/10.1002/cpa.3160440402}{Polar factorization and monotone rearrangement of vector-valued functions},
+\emph{Comm. Pure Appl. Math.} \textbf{44} (1991), no.~4, 375--417.
+\bibitem{Caff} L.~A.~Caffarelli,
+\href{https://doi.org/10.1007/s002200000257}{Monotonicity properties of optimal transportation and the FKG and related inequalities},
+\emph{Comm. Math. Phys.} \textbf{214} (2000), no.~3, 547--563.
+\bibitem{CP} G.~Chambers and E.~Portnoy,
+\href{https://doi.org/10.37236/13956}{A note on Kalai's $3^d$ conjecture},
+\emph{Electron. J. Combin.} \textbf{33} (2026), no.~3, Paper P3.24.
+\bibitem{FGP} M.~Fathi, N.~Gozlan and M.~Prod'homme,
+\href{https://doi.org/10.1007/s00526-020-01754-0}{A proof of the Caffarelli contraction theorem via entropic regularization},
+\emph{Calc. Var. Partial Differential Equations} \textbf{59} (2020), no.~3, Paper 96.
+\bibitem{Fed} H.~Federer,
+\href{https://doi.org/10.1007/978-3-642-62010-2}{\emph{Geometric Measure Theory}},
+Springer, New York, 1969.
+\bibitem{Kalai} G.~Kalai,
+\href{https://doi.org/10.1007/BF01788696}{The number of faces of centrally-symmetric polytopes},
+\emph{Graphs Combin.} \textbf{5} (1989), no.~1, 389--391.
+\bibitem{Linial} G.~Kalai,
+\href{https://gilkalai.wordpress.com/2021/01/10/open-problem-session-of-huji-combsem-problem-5-gil-kalai-the-3\%E1\%B5\%88-problem/}{Open problem session of HUJI-COMBSEM, Problem~5, Gil Kalai --- the $3^d$ problem},
+\emph{Combinatorics and more}, 10 January 2021, item~2.
+\bibitem{Kit} K.~Kitamura,
+\href{https://github.com/KitaKen1/kalai-three-pow-five}{Kalai's $3^d$ conjecture in dimension five},
+manuscript and proof repository, 2026.
+\bibitem{SWZ} R.~Sanyal, A.~Werner and G.~M.~Ziegler,
+\href{https://doi.org/10.1007/s00454-008-9104-8}{On Kalai's conjectures concerning centrally symmetric polytopes},
+\emph{Discrete Comput. Geom.} \textbf{41} (2009), no.~2, 183--198.
+\bibitem{SW} R.~Sanyal and M.~Winter,
+\href{https://doi.org/10.1090/proc/16909}{Kalai's $3^d$ conjecture for unconditional and locally anti-blocking polytopes},
+\emph{Proc. Amer. Math. Soc.} \textbf{153} (2025), no.~1, 279--290.
+\bibitem{Stanley} R.~P.~Stanley,
+\href{https://klein.mit.edu/~rstan/pubs/pubfiles/74.pdf}{On the number of faces of centrally-symmetric simplicial polytopes},
+\emph{Graphs Combin.} \textbf{3} (1987), no.~1, 55--66.
+\bibitem{WP} P.~Wu and Q.~Peng,
+\href{https://doi.org/10.5281/zenodo.24991430}{Superpolynomial face bounds for centrally symmetric polytopes},
+preprint, 2026.
+\end{thebibliography}
+
+\clearpage
+\appendix
+\section{Integer data for the certificate}\label{data}
+Divide the entries by $10^{10}$. We give $U$ and $V$ in the blocks of
+Section~6, with $U_{12}=U_{21}\tp$ and $V_{12}=V_{21}\tp$. For each
+symmetric block or matrix only the lower triangle is displayed.
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{6pt}
+\renewcommand{\arraystretch}{1.07}
+\begin{tabular}{@{}lrrrrr@{}}
+\hline
+ $U_{11}$ & 1041254306680 &  &  &  & \\
+ & -113921215025 & 23672915310 &  &  & \\
+ & -16939847627 & -7115919967 & 8263699868 &  & \\
+ & -73684400411 & 9359698626 & -3083563109 & 18336925631 & \\
+ & -820807013125 & 91687509031 & 17128548520 & 37172808626 & 681766350557\\
+\hline
+ $U_{21}$ & -44581328082 & 4528339440 & 191542931 & 6366434355 & 29786833354\\
+ & 914963865 & -1019377534 & -256656345 & 3737509507 & -7242717714\\
+ & 432967632 & 366450979 & -264483745 & -277429214 & 208308627\\
+ & 2659133259 & -384640772 & -13540564 & -17992875 & -2406808105\\
+ & -1283932619 & 28471961 & -118379000 & 993272172 & -497793024\\
+\hline
+ $U_{22}$ & 2734958717 &  &  &  & \\
+ & 969407943 & 1253997121 &  &  & \\
+ & -105306812 & -122354628 & 22155782 &  & \\
+ & -65543340 & 64574150 & -6466806 & 10102250 & \\
+ & 287954974 & 283887047 & -25463690 & 10432907 & 67300271\\
+\hline
+ $V_{11}$ & 12553670239 &  &  &  & \\
+ & -4260207356 & 2704489800 &  &  & \\
+ & -4225109576 & 1317132254 & 2588284626 &  & \\
+ & -1953141252 & 1544859966 & 580712261 & 921978531 & \\
+ & -5874029350 & 667146900 & 1187475772 & -19506411 & 4866522658\\
+\hline
+ $V_{21}$ & 3139718397 & -1394178768 & -1351594675 & -720252770 & -865867183\\
+ & 62413083 & -17434045 & -29413427 & -7120999 & -26786116\\
+ & 69490300 & -11920550 & 2695021 & -2519300 & -66254277\\
+ & -1487587 & 10690570 & 2143475 & 7380457 & -12079147\\
+\hline
+ $V_{22}$ & 962695782 &  &  &  & \\
+ & 16901039 & 378677 &  &  & \\
+ & 6685783 & 190701 & 1132315 &  & \\
+ & -3760259 & 4874 & 146952 & 89388 & \\
+\hline
+ $B$ & -364624835 &  &  &  & \\
+ & -2970180460 & 4403235578 &  &  & \\
+ & -4318238220 & 970175835 & 2616533144 &  & \\
+ & -1840991900 & 3384695534 & 581215794 & 3494356007 & \\
+ & -4642335528 & -941611915 & 1261160399 & -335932661 & 8777453990\\
+\hline
+ $C_1$ & -158298787 &  &  &  & \\
+ & -872624363 & 157913665 &  &  & \\
+ & -365812317 & 42075341 & 21497988 &  & \\
+ & -370146973 & 19811645 & 5682783 & 17981408 & \\
+\hline
+ $D$ & 416274766 &  &  &  & \\
+ & 8387860 & 689861 &  &  & \\
+ & 3538604 & -9615 & 147377 &  & \\
+ & -1910583 & 267 & -27567 & 9082 & \\
+\hline
+\end{tabular}
+\end{center}
+
+\clearpage
+\subsection*{Knots and multipliers}
+Each row gives $10^{10}(a,\lambda_1,\lambda_2,\lambda_3,\lambda_4)$.
+The first and last knots are $0$ and $1$ after rescaling.
+\begin{center}
+\small
+\setlength{\tabcolsep}{10pt}
+\renewcommand{\arraystretch}{0.92}
+\begin{tabular}{rrrrr}
+\hline
+$a$ & $\lambda_1$ & $\lambda_2$ & $\lambda_3$ & $\lambda_4$\\
+\hline
+0 & 12200005854 & 1351 & 535686755 & 547781919\\
+683748588 & 8562896774 & 223766023 & 307373299 & 163562858\\
+719249434 & 8470804939 & 170802631 & 246967438 & 116311840\\
+756593515 & 8361574226 & 123587365 & 191318895 & 80027439\\
+795876535 & 8235467737 & 82877436 & 140977679 & 52949436\\[2pt]
+837199165 & 8092436609 & 49775468 & 96563870 & 33143920\\
+880667303 & 7932138640 & 25469060 & 58620279 & 18896111\\
+926392347 & 7753951227 & 10276743 & 28293030 & 9004635\\
+974491476 & 7557692581 & 2909399 & 7286848 & 2816702\\
+1025087955 & 7342772070 & 261 & 543 & 308\\[2pt]
+1078311449 & 7116651707 & 163 & 240 & 191\\
+1134298356 & 6882361206 & 1511528 & 4424537 & 4327283\\
+1193192153 & 6639975301 & 1004 & 10334 & 42603664\\
+1255143769 & 6391841990 & 1836 & 6899 & 84202428\\
+1320311970 & 6139735902 & 1525291 & 2712227 & 128119945\\[2pt]
+1388863762 & 5884112348 & 4123121 & 4603819 & 180506453\\
+1460974825 & 5625574696 & 7367223 & 5848867 & 241583465\\
+1536829960 & 5365012451 & 10411968 & 6380077 & 312703776\\
+1616623563 & 5103455084 & 12319843 & 6188672 & 395819357\\
+1700560121 & 4841817579 & 12368420 & 5351523 & 493838049\\[2pt]
+1788854741 & 4580635248 & 10303297 & 4047054 & 611820301\\
+1881733698 & 4319849497 & 6714605 & 2583462 & 758385984\\
+1979435015 & 4059561382 & 3174012 & 1323507 & 939473195\\
+2082209072 & 3801090068 & 906882 & 450036 & 1150121442\\
+2190319252 & 3545963507 & 181 & 113 & 1384142929\\[2pt]
+2304042609 & 3295298961 & 441 & 386 & 1639246512\\
+2423670587 & 3049900306 & 351554 & 508366 & 1915038877\\
+2549509757 & 2810233962 & 542904 & 1750295 & 2214560620\\
+2681882611 & 2573845489 & 193756 & 11224563 & 2541299772\\
+2821128383 & 2336749481 & 727 & 41748870 & 2896052168\\[2pt]
+2967603921 & 2104821391 & 53172 & 82703707 & 3267822853\\
+3121684603 & 1880118544 & 95368 & 132205064 & 3650860128\\
+3283765292 & 1663601216 & 318 & 190577829 & 4044326940\\
+3454261358 & 1455813002 & 367 & 257780260 & 4448515565\\
+3633609733 & 1257184025 & 33054 & 336213558 & 4864783043\\[2pt]
+3822270039 & 1068212909 & 421191 & 425592978 & 5292713058\\
+4020725759 & 889604665 & 929747 & 528464370 & 5731948058\\
+4229485479 & 722209705 & 1325403 & 647163559 & 6181260542\\
+4449084192 & 566999142 & 1338901 & 785428930 & 6639456333\\
+4680084670 & 425078503 & 844809 & 948073619 & 7106193356\\[2pt]
+4923078901 & 297768688 & 118 & 1137409268 & 7582647356\\
+5178689613 & 186666001 & 177 & 1355138134 & 8073432923\\
+5447571864 & 93795781 & 5823327 & 1606465408 & 8593758244\\
+5730414725 & 23346204 & 19661669 & 1892874084 & 9160398486\\
+6027943043 & 9 & 148 & 2127851100 & 9708134171\\[2pt]
+6340919301 & 2782311 & 16576112 & 2453229178 & 10406292275\\
+6670145570 & 46227132 & 29393556 & 2798356738 & 11178105442\\
+7016465564 & 152396352 & 261 & 3066591958 & 11961721424\\
+7380766806 & 286693069 & 535 & 3385870236 & 12865929113\\
+7763982898 & 447741893 & 28396030 & 3803279508 & 13892204036\\[2pt]
+8167095916 & 631092704 & 62780202 & 4268790817 & 14995601025\\
+8591138927 & 838104942 & 99187014 & 4785792885 & 16176062399\\
+9037198634 & 1070087874 & 136138767 & 5357259788 & 17439112277\\
+9506418166 & 1328889505 & 170946613 & 5989528335 & 18792838924\\
+10000000000 & 1616729078 & 199080037 & 6696036892 & 20222179209\\
+\hline
+\end{tabular}
+\end{center}
+\end{document}
