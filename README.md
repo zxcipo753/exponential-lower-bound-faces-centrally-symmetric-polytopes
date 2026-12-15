@@ -1,6 +1,7 @@
 # An exponential lower bound for the number of faces of centrally symmetric polytopes
 
-**Peiwei Wu and Qian Peng** · December 15, 2026  
+**Peiwei Wu and Qian Peng** · December 15, 2026 · Version 1.1.0
+
 Correspondence to [Qian Peng](mailto:qianpeng@student.unimelb.edu.au)
 
 [Manuscript](main.pdf) · [LaTeX source](main.tex) · [Exact verifier](verify/verify.py) · [Citation](CITATION.cff)
@@ -9,7 +10,7 @@ Every centrally symmetric convex polytope $P$ of dimension $d \ge 1$ has more th
 
 ## Gaussian face entropy
 
-Project a standard Gaussian onto a linear image of the polytope and record the face containing the projection in its relative interior. The image can be chosen so that the mean derivative of projection is half the identity. In every such balanced position the face entropy exceeds $3807d/5000$ in natural units.
+Translate the center $c$ of $P$ to the origin and project a standard Gaussian onto $Q=L(P-c)$. Record the face containing the projection in its relative interior. A symmetric positive definite map $L$ can be chosen so that the mean derivative of projection is half the identity. In every such balanced position the face entropy exceeds $3807d/5000$ in natural units.
 
 Transport into each projection cell connects this entropy to the eigenvalues of a contraction. Conditional Gaussian integration by parts gives two positive semidefinite matrices. A comparison of Hermite energies at four scales then gives the bound. The appendix contains all rational data needed to check the comparison.
 

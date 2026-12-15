@@ -36,10 +36,11 @@ pdfauthor={Peiwei Wu and Qian Peng}}
 Every centrally symmetric convex polytope of dimension $d\ge1$ has more
 than $(107/50)^d$ nonempty faces, counting the polytope itself.
 This answers Linial's question about a fixed exponential base greater than
-two in Kalai's $3^d$ conjecture. We choose a linear position in which
-the derivative of reflection in the nearest point has mean zero under
-standard Gaussian measure. The face containing the nearest point in its
-relative interior then has entropy greater than $0.7614d$ in natural units.
+two in Kalai's $3^d$ conjecture. We centre the polytope and choose a linear
+position in which the derivative of reflection in the nearest point has
+mean zero under standard Gaussian measure. The face containing the nearest
+point in its relative interior then has entropy greater than $0.7614d$
+in natural units.
 We prove the entropy bound by transporting a Gaussian into each projection
 cell and comparing conditional Gaussian divergences with Hermite energies
 at four smoothing scales. A rational certificate completes the comparison.
@@ -56,8 +57,8 @@ forces a bound of the form $(2+\varepsilon)^d$ with a single
 $\varepsilon>0$ in all dimensions \cite[item 2]{Linial}.
 
 We give an affirmative answer by assigning probabilities to faces.
-Work in the affine span, identified with $\R^d$, and translate the
-centre to the origin. For a convex polytope $Q$ write $\pi_Q$ for
+Identify the affine span of $P$ with $\R^d$.
+For a convex polytope $Q$ write $\pi_Q$ for
 Euclidean nearest-point projection. Let $X$ have standard Gaussian law
 $\gamma$ on $\R^d$, and let $C_Q$ be the unique face whose relative
 interior contains $\pi_Q(X)$. Put
@@ -68,9 +69,10 @@ All logarithms are natural. We call $Q$ \emph{balanced} if
 $\E D\pi_Q(X)=I/2$.
 
 \begin{theorem}\label{main}
-Every centrally symmetric convex $d$-polytope $P$, $d\ge1$, has a
-balanced image $Q=LP$ with $L$ symmetric positive definite. For every
-such balanced image,
+Let $P$ be a centrally symmetric convex $d$-polytope, $d\ge1$, with
+centre $c$. There exists a symmetric positive definite linear map $L$ on
+$\operatorname{span}(P-c)$ such that $Q=L(P-c)$ is balanced.
+For every such balanced image,
 \[
  \log F(P)\ \ge\ \Ent(C_Q)\ >\ \frac{3807}{5000}\,d .
 \]
@@ -78,18 +80,24 @@ In particular $F(P)>(107/50)^d=2.14^d$.
 \end{theorem}
 
 \paragraph{Relation to previous bounds.}
-For simplicial centrally symmetric polytopes Stanley's inequality
-$h_i\ge\binom di$ \cite{Stanley} gives
-$F(P)=\sum_{i=0}^d 2^{d-i}h_i\ge3^d$. Indeed, set $x=2$ in
+For a centrally symmetric simplicial polytope $P$, Stanley
+\cite[Theorem~3.1 and the start of Section~4]{Stanley} proved $h_i\ge\binom di$.
+Hence $F(P)=\sum_{i=0}^d 2^{d-i}h_i\ge3^d$. Indeed, set $x=2$ in
 $\sum_{i=0}^d h_i x^{d-i}=\sum_{i=0}^d f_{i-1}(x-1)^{d-i}$,
 where $f_j$ counts $j$-faces and $f_{-1}=1$.
 Here the empty face in the boundary count replaces $P$.
 Polarity gives the simple case. Sanyal, Werner and Ziegler
 \cite[Theorem~1.1]{SWZ} proved the conjecture through dimension four.
 Kitamura \cite{Kit} has given a computer-assisted proof in dimension five.
-Chambers and Portnoy \cite{CP} proved the bound for unconditional
-polytopes. Sanyal and Winter \cite{SW} treated the more general locally
-anti-blocking case and characterized equality.
+
+Sanyal and Winter \cite[Theorem~3]{SW} proved the bound for unconditional
+polytopes, with equality exactly for Hanner polytopes. For another proof
+of the bound see Chambers and Portnoy \cite{CP}. Theorem~4 of \cite{SW}
+extends the bound to \emph{proper} locally anti-blocking polytopes
+($0\in\operatorname{int}P$), with equality exactly for generalized Hanner
+polytopes. The triangle $\operatorname{conv}\{0,e_1,e_2\}$ shows why
+properness matters. It is locally anti-blocking since setting either
+coordinate to zero preserves membership, yet it has only seven nonempty faces.
 
 A different approach counts full flags and bounds how many can pass
 through the same faces. Rank splitting \cite{WP} gives
@@ -97,6 +105,18 @@ $F(P)\ge 2^d\exp(c d/\log d)$ for some $c>0$ and all sufficiently
 large $d$. The $d$th root of this lower bound still tends to two.
 Our argument counts faces directly and uses neither a flag estimate
 nor a volume-product inequality. The sharp bound $3^d$ remains open.
+
+In OpenAI's Mahler preprint \cite[Proposition~3.4 and Sections~4--5]{Mahler},
+Gaussian integration by parts and a projected Brouwer argument yield
+coordinates and a covariance for which $\int_{\R}(\Phi(t)I-P_t)\,dt$
+has mean zero. Here $\Phi$ is the standard normal distribution function
+and $P_t$ is the derivative of projection onto a cone at a Gaussian input
+with a bias depending on the layer $t$. The entropy argument for maps
+into dual cones separates the linear Hermite component of the integrated
+field from higher degrees. We balance projection onto a single polytope
+and condition on the full face label $C_Q$, which determines
+$D\pi_Q(X)$ almost surely.
+Our proof is independent of that preprint and uses none of its results.
 
 \paragraph{Why condition on a face?}
 In balanced position the map $R=2\pi_Q-I$ is an affine isometry on
@@ -123,6 +143,7 @@ Hermite degrees of $W$. Two integrations by parts relate these
 descriptions. Keeping the correlations between smoothing scales gives
 enough information to raise the entropy bound above $d\log 2$.
 
+\newpage
 \paragraph{A limitation illustrated by the cube.}
 For $Q=[-t,t]^d$ choose $t$ so that $\Prob(|X_1|<t)=1/2$.
 Projection clips coordinates, so $Q$ is balanced. Its face coordinates
@@ -166,6 +187,8 @@ positive Gaussian measure. They are disjoint and the omitted boundaries
 lie in finitely many lower-dimensional polyhedra. On $I_E$,
 $\pi_Q(x)=\Pi_E x+b_E$ and $D\pi_Q=\Pi_E$. For $E=Q$ the normal
 factor is $\{0\}$ and $I_Q=\operatorname{int}Q$.
+
+Henceforth we take the centre of $P$ as the origin, so that $P=-P$.
 
 \begin{lemma}\label{balance}
 There exists a symmetric positive definite $L$ with
@@ -685,6 +708,7 @@ ranges, are analytic arguments.
 Peiwei Wu and Qian Peng conceived the research program, shaped the mathematical framework and proof strategy, and take responsibility for the content of the paper. An AI assistant (Antigravity) contributed to proof exploration, verification scripting, and manuscript drafting.
 
 \begin{thebibliography}{99}
+\small
 \raggedright
 \bibitem{Brenier} Y.~Brenier,
 \href{https://doi.org/10.1002/cpa.3160440402}{Polar factorization and monotone rearrangement of vector-valued functions},
@@ -710,14 +734,18 @@ Springer, New York, 1969.
 \bibitem{Kit} K.~Kitamura,
 \href{https://github.com/KitaKen1/kalai-three-pow-five}{Kalai's $3^d$ conjecture in dimension five},
 manuscript and proof repository, 2026.
+\bibitem{Mahler} OpenAI,
+\href{https://github.com/openai/math/blob/main/preprints/The-Mahler-Conjecture-for-General-Convex-Bodies-September-22-2026/paper.pdf}{The Mahler Conjecture for General Convex Bodies},
+preprint, 22 September 2026.
 \bibitem{SWZ} R.~Sanyal, A.~Werner and G.~M.~Ziegler,
 \href{https://doi.org/10.1007/s00454-008-9104-8}{On Kalai's conjectures concerning centrally symmetric polytopes},
 \emph{Discrete Comput. Geom.} \textbf{41} (2009), no.~2, 183--198.
 \bibitem{SW} R.~Sanyal and M.~Winter,
 \href{https://doi.org/10.1090/proc/16909}{Kalai's $3^d$ conjecture for unconditional and locally anti-blocking polytopes},
 \emph{Proc. Amer. Math. Soc.} \textbf{153} (2025), no.~1, 279--290.
+Theorem numbers follow the \href{https://arxiv.org/abs/2308.02909}{2023 preprint}.
 \bibitem{Stanley} R.~P.~Stanley,
-\href{https://klein.mit.edu/~rstan/pubs/pubfiles/74.pdf}{On the number of faces of centrally-symmetric simplicial polytopes},
+\href{https://doi.org/10.1007/BF01788529}{On the number of faces of centrally-symmetric simplicial polytopes},
 \emph{Graphs Combin.} \textbf{3} (1987), no.~1, 55--66.
 \bibitem{WP} P.~Wu and Q.~Peng,
 \href{https://doi.org/10.5281/zenodo.24991430}{Superpolynomial face bounds for centrally symmetric polytopes},
