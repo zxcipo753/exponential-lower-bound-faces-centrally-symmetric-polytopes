@@ -3,18 +3,44 @@
   "upload_type": "publication",
   "publication_type": "preprint",
   "publication_date": "2026-12-15",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "creators": [
-    {"name": "Wu, Peiwei", "orcid": "0009-0008-3096-1669"},
-    {"name": "Peng, Qian", "orcid": "0009-0009-2486-2485"}
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669"
+    },
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485"
+    }
   ],
-  "description": "<p>Every centrally symmetric convex polytope of dimension <em>d</em> &ge; 1 has more than (107/50)<sup>d</sup> nonempty faces, including the polytope itself. This gives a uniform exponential base greater than two in Linial’s question on Kalai’s 3<sup>d</sup> conjecture.</p><p>For a suitable linear image of the centered polytope, the derivative of nearest-point projection has Gaussian mean equal to half the identity. The face containing the projected Gaussian point in its relative interior then has entropy greater than 3807<em>d</em>/5000 in natural units. A product transport into each projection cell relates the entropy to conditional Gaussian divergences. Two positive semidefinite inequalities and a four-scale comparison of Hermite energies give the bound.</p>",
-  "keywords": ["centrally symmetric polytopes", "face numbers", "Kalai's conjecture", "Gaussian entropy", "optimal transport", "Hermite polynomials"],
+  "description": "Every centrally symmetric convex polytope of dimension d ≥ 1 has more than (107/50)^d nonempty faces, including the polytope itself. This answers Linial’s question about a uniform exponential base greater than two in Kalai’s 3^d conjecture.\n\nFor a suitable linear image of the centered polytope, the derivative of nearest-point projection has Gaussian mean equal to half the identity. The face containing the projected Gaussian point in its relative interior then has entropy greater than 3807d/5000 in natural units. A product transport into each projection cell relates this entropy to conditional Gaussian divergences. Two positive semidefinite inequalities and a four-scale comparison of Hermite energies give the bound.\n\nThe accompanying Lean 4 formalization proves all six numbered results, including the contraction into each projection cell and the rational certificate in Appendix A.",
+  "keywords": [
+    "centrally symmetric polytopes",
+    "face numbers",
+    "Kalai's conjecture",
+    "Gaussian entropy",
+    "optimal transport",
+    "Hermite polynomials"
+  ],
   "related_identifiers": [
     {
       "identifier": "https://github.com/zxcipo753/exponential-lower-bound-faces-centrally-symmetric-polytopes",
       "relation": "isSupplementedBy",
       "scheme": "url"
+    },
+    {
+      "identifier": "10.5281/zenodo.25229470",
+      "relation": "isVersionOf",
+      "scheme": "doi"
+    }
+  ],
+  "license": "cc-by-4.0",
+  "contributors": [
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485",
+      "type": "ContactPerson"
     }
   ]
 }

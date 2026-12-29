@@ -704,8 +704,24 @@ just described and the Taylor inequality. The reductions to these
 comparisons, including concavity and monotonicity on the two infinite
 ranges, are analytic arguments.
 
+\section*{Formalization}
+The accompanying Lean~4 development proves the six numbered results.
+Theorem~\ref{main} appears as \texttt{Faces.symmetric\_polytope\_faces}.
+Starting from a finite convex hull in its centred span, the proof uses
+central symmetry to construct a balanced position. It proves the
+contraction theorem for compact convex restrictions of the Gaussian
+and passes to the projection cells by exhaustion. A common choice of
+transport and eigenbasis gives both block inequalities. The Hermite
+identities hold for any finite family of smoothing scales.
+
+At the four scales of Section~6, Lean verifies the rational certificate
+from Appendix~\ref{data} by exact arithmetic through degree $3200$ and
+a decay estimate for all larger even degrees. The Python verifier
+uses outward rounding through degree $18000$ and the tail estimate
+in Section~6. Both calculations give the same strict bound.
+
 \section*{Author contributions and use of AI}
-Peiwei Wu and Qian Peng conceived the research program, shaped the mathematical framework and proof strategy, and take responsibility for the content of the paper. An AI assistant (Antigravity) contributed to proof exploration, verification scripting, and manuscript drafting.
+Peiwei Wu and Qian Peng conceived the research program, shaped the mathematical framework and proof strategy, reviewed and revised the manuscript and the Lean 4 formalization scope, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, Lean 4 formalization, verification scripting, and manuscript drafting.
 
 \begin{thebibliography}{99}
 \small
@@ -724,7 +740,7 @@ Peiwei Wu and Qian Peng conceived the research program, shaped the mathematical 
 \emph{Calc. Var. Partial Differential Equations} \textbf{59} (2020), no.~3, Paper 96.
 \bibitem{Fed} H.~Federer,
 \href{https://doi.org/10.1007/978-3-642-62010-2}{\emph{Geometric Measure Theory}},
-Springer, New York, 1969.
+Springer, New York, 1969. Reprinted by Springer, Berlin, 1996.
 \bibitem{Kalai} G.~Kalai,
 \href{https://doi.org/10.1007/BF01788696}{The number of faces of centrally-symmetric polytopes},
 \emph{Graphs Combin.} \textbf{5} (1989), no.~1, 389--391.
